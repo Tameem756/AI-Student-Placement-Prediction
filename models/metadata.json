@@ -1,0 +1,95 @@
+{
+  "model": "AdaBoost",
+  "test_metrics": {
+    "accuracy": 0.8604651162790697,
+    "precision": 0.8181818181818182,
+    "recall": 0.6923076923076923,
+    "f1": 0.75,
+    "roc_auc": 0.9153846153846154,
+    "pr_auc": 0.8690561575176958
+  },
+  "features": [
+    "ssc_p",
+    "ssc_b",
+    "hsc_p",
+    "hsc_b",
+    "hsc_s",
+    "degree_p",
+    "degree_t",
+    "workex",
+    "etest_p",
+    "specialisation",
+    "mba_p"
+  ],
+  "numeric": [
+    "ssc_p",
+    "hsc_p",
+    "degree_p",
+    "etest_p",
+    "mba_p"
+  ],
+  "categories": {
+    "ssc_b": [
+      "Central",
+      "Others"
+    ],
+    "hsc_b": [
+      "Central",
+      "Others"
+    ],
+    "hsc_s": [
+      "Arts",
+      "Commerce",
+      "Science"
+    ],
+    "degree_t": [
+      "Comm&Mgmt",
+      "Others",
+      "Sci&Tech"
+    ],
+    "workex": [
+      "No",
+      "Yes"
+    ],
+    "specialisation": [
+      "Mkt&Fin",
+      "Mkt&HR"
+    ]
+  },
+  "sklearn_version": "1.9.0",
+  "sample": {
+    "ssc_p": 61.0,
+    "ssc_b": "Others",
+    "hsc_p": 70.0,
+    "hsc_b": "Others",
+    "hsc_s": "Commerce",
+    "degree_p": 64.0,
+    "degree_t": "Comm&Mgmt",
+    "workex": "No",
+    "etest_p": 68.5,
+    "specialisation": "Mkt&HR",
+    "mba_p": 59.5
+  },
+  "best_params": {
+    "model__C": 1
+  },
+  "best_cv_score": 0.7764511958629606,
+  "tuned_test": {
+    "accuracy": 0.8837209302325582,
+    "precision": 0.7857142857142857,
+    "recall": 0.8461538461538461,
+    "f1": 0.8148148148148148,
+    "roc_auc": 0.9410256410256411,
+    "pr_auc": 0.8746183026309244
+  },
+  "test_confusion": [
+    [
+      28,
+      2
+    ],
+    [
+      4,
+      9
+    ]
+  ]
+}
