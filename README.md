@@ -1,40 +1,38 @@
-# PlacePredict AI — Student Placement Prediction System
+# PlacePredict.ai — degree-level placement prediction
 
-CSE305 CA4 | Binary classification | Educational prototype
+CSE305 CA4 educational prototype. Eight inputs: CGPA, internships, projects, workshops/certifications, aptitude, soft skills, extracurricular activities and placement training. SSC/HSC marks are excluded. Dataset: https://huggingface.co/datasets/Krooz/Campus_Recruitment_CSV — source institution and real-world provenance unverified.
 
-## Run locally (Windows / VS Code)
-1. Extract this ZIP. Open the `PlacePredict` folder in VS Code.
-2. Install Python 3.11–3.13 (3.13 was used to train the model) and Node.js 22. Open a terminal at the project root.
-3. Run `python -m venv .venv` and `.venv\Scripts\activate` (macOS/Linux: `source .venv/bin/activate`). If PowerShell blocks activation, use Command Prompt or run `.venv\Scripts\python.exe` directly.
-4. Run `python -m pip install -r requirements.txt`.
-5. Start API: `python backend/app.py`. Keep this terminal running.
-6. Open a second terminal. Run `cd frontend`, `npm install`, then `npm run dev`. Open the URL printed by Vite (usually http://localhost:5173).
-7. Click Load example, then Predict placement. You may change any inputs. The model runs on the backend, not in the browser.
+## Results
+10,000 supplied records; 8,714 after conservative reduced-profile filtering (6,157 train / 1,135 validation / 1,422 test). Gradient Boosting selected by validation F1 (0.8419); held-out accuracy 77.14%, F1 81.71%, ROC-AUC 0.8422. Positive class: NotPlaced. Both derived features retained. The pipeline accepts eight raw fields.
 
-The trained model is included. To retrain, open `notebooks/final_ml_project.ipynb` in Jupyter, select the installed environment, and Run All. The notebook saves charts, metrics and the full fitted pipeline. Do not run training on every prediction.
+## Install and run (Windows PowerShell)
+Open the `PlacePredict` folder itself in VS Code. Create a Python 3.12 or 3.13 virtual environment, activate, and install pinned dependencies:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -c "import sklearn; print(sklearn.__version__)"
+```
+
+Expected version: 1.8.0. Select this environment as notebook kernel if running the notebook; do not re-export with a different sklearn version. Notebook has all 33 sections and was executed; model already included. Running all is optional. Stop any old local servers first.
+
+```powershell
+python backend/app.py
+```
+
+In another terminal from PlacePredict:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Vite proxies local API requests. Test `/health`, `/schema` and form predictions. Run `python backend/test_api.py` from root after installing dependencies. The model reload was verified; browser/API runtime was not available in the artifact-build environment.
+
+## Deployment
+Copy this folder's contents over your existing PlacePredict repo (preserve `.git`, do not copy node_modules or environments). Old MBA notebook/data can be archived outside repo; never run old notebook against the new artifact. Replace old report. Commit and push both backend and frontend changes together. Render backend root empty, build `pip install -r backend/requirements.txt`, start `gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120`, health check `/health`. Python 3.12.12 as before. Keep scikit-learn 1.8.0. Frontend Static Site root `frontend`, build `npm install && npm run build`, publish `dist`, VITE_API_URL `https://placepredict-api.onrender.com` (no trailing slash). Redeploy both, then test live predictions. These changes have not been pushed or deployed.
 
 ## API
-- GET `http://localhost:5000/health`: status and model name.
-- GET `/schema`: input names, categories and example.
-- POST `/predict`: JSON object containing the 11 input features. Example: `models/metadata.json` under `sample`. Returns prediction, placement_probability, risk_probability and model. Invalid inputs return HTTP 400.
-- After installing dependencies, run `python backend/test_api.py` for health, sample prediction and input rejection tests.
-
-## Deployment (not yet performed)
-Push this folder to a GitHub repository. On Render, create a Python web service from that repo using build command `pip install -r backend/requirements.txt`, start command `gunicorn --chdir backend app:app`, and health path `/health`. Use a compatible Python version (3.13 recommended). On Vercel, import the repository and set root directory to `frontend`, framework Vite, build command `npm run build`, output `dist`, and environment variable `VITE_API_URL` to the actual Render backend HTTPS URL (no trailing slash). Redeploy after setting it. Verify /health, load an example and predict from the deployed frontend. Record both actual URLs in the report after verification. Alternative local single-origin mode: build the frontend with `npm run build` and visit Flask at port 5000. CORS is permissive for the demo; restrict it to trusted frontend origins for production.
-
-## Results and limitations
-Validation F1 selected AdaBoost (0.80); held-out accuracy 86.05%, risk-class precision 81.82%, recall 69.23%, F1 0.75, ROC-AUC 0.9154, average precision 0.8691. Test set: 43 students. Tuned logistic regression performed better on this particular test set; the validation-selected winner is retained to prevent test-set selection. Probabilities are uncalibrated estimates, not guarantees. Historical MBA cohort, small sample, no external validation; excluding gender does not eliminate bias. Never use for hiring exclusion. No LLM, database or API key needed.
-
-## Verification status
-Notebook executed successfully and joblib reload probabilities matched. Flask and React dependencies could not be installed in the offline build environment, so API runtime tests, frontend build/browser tests and live deployment remain to be performed locally. The report is a draft: enter your name, registration number, faculty details and actual deployment evidence before submission. Faculty approval is required by the assignment.
-
-## Files
-- `dataset/`: original supplied CSV
-- `notebooks/`: 33-section executed notebook
-- `models/`: fitted pipeline and schema/metrics
-- `backend/`: Flask app, dependencies and smoke tests
-- `frontend/`: React/Vite application source
-- `results/`: plots, validation metrics, disagreement and errors
-- `architecture.png`: system flow
-- `docs/`: original assignment and report PDF
-- `render.yaml`: optional Render configuration
+GET /health, GET /schema, POST /predict (JSON object matching schema). Missing/invalid inputs return 400. Predictions return placement and risk probabilities, not calibrated real-world likelihoods. No accounts or database. No hiring decisions. Dataset source is unverified; profile filtering changes evaluation population; external validation needed.

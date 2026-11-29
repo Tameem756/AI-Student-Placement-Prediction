@@ -1,95 +1,107 @@
 {
-  "model": "AdaBoost",
+  "model": "Gradient Boosting",
   "test_metrics": {
-    "accuracy": 0.8604651162790697,
-    "precision": 0.8181818181818182,
-    "recall": 0.6923076923076923,
-    "f1": 0.75,
-    "roc_auc": 0.9153846153846154,
-    "pr_auc": 0.8690561575176958
+    "accuracy": 0.7714486638537271,
+    "precision": 0.7995594713656388,
+    "recall": 0.8354430379746836,
+    "f1": 0.8171074845244795,
+    "roc_auc": 0.8422309944501901,
+    "pr_auc": 0.8888555809145948
   },
   "features": [
-    "ssc_p",
-    "ssc_b",
-    "hsc_p",
-    "hsc_b",
-    "hsc_s",
-    "degree_p",
-    "degree_t",
-    "workex",
-    "etest_p",
-    "specialisation",
-    "mba_p"
+    "CGPA",
+    "Internships",
+    "Projects",
+    "Workshops/Certifications",
+    "AptitudeTestScore",
+    "SoftSkillsRating",
+    "ExtracurricularActivities",
+    "PlacementTraining"
   ],
   "numeric": [
-    "ssc_p",
-    "hsc_p",
-    "degree_p",
-    "etest_p",
-    "mba_p"
+    "CGPA",
+    "Internships",
+    "Projects",
+    "Workshops/Certifications",
+    "AptitudeTestScore",
+    "SoftSkillsRating"
   ],
   "categories": {
-    "ssc_b": [
-      "Central",
-      "Others"
-    ],
-    "hsc_b": [
-      "Central",
-      "Others"
-    ],
-    "hsc_s": [
-      "Arts",
-      "Commerce",
-      "Science"
-    ],
-    "degree_t": [
-      "Comm&Mgmt",
-      "Others",
-      "Sci&Tech"
-    ],
-    "workex": [
+    "ExtracurricularActivities": [
       "No",
       "Yes"
     ],
-    "specialisation": [
-      "Mkt&Fin",
-      "Mkt&HR"
+    "PlacementTraining": [
+      "No",
+      "Yes"
     ]
   },
   "sklearn_version": "1.9.0",
   "sample": {
-    "ssc_p": 61.0,
-    "ssc_b": "Others",
-    "hsc_p": 70.0,
-    "hsc_b": "Others",
-    "hsc_s": "Commerce",
-    "degree_p": 64.0,
-    "degree_t": "Comm&Mgmt",
-    "workex": "No",
-    "etest_p": 68.5,
-    "specialisation": "Mkt&HR",
-    "mba_p": 59.5
+    "CGPA": 7.7,
+    "Internships": 1,
+    "Projects": 1,
+    "Workshops/Certifications": 0,
+    "AptitudeTestScore": 69,
+    "SoftSkillsRating": 4.0,
+    "ExtracurricularActivities": "No",
+    "PlacementTraining": "No"
+  },
+  "records": 8714,
+  "raw_records": 10000,
+  "derived_features": true,
+  "limits": {
+    "CGPA": [
+      0,
+      10,
+      0.1
+    ],
+    "Internships": [
+      0,
+      2,
+      1
+    ],
+    "Projects": [
+      0,
+      3,
+      1
+    ],
+    "Workshops/Certifications": [
+      0,
+      3,
+      1
+    ],
+    "AptitudeTestScore": [
+      0,
+      100,
+      1
+    ],
+    "SoftSkillsRating": [
+      0,
+      5,
+      0.1
+    ]
   },
   "best_params": {
-    "model__C": 1
+    "model__C": 0.01
   },
-  "best_cv_score": 0.7764511958629606,
+  "best_cv_score": 0.8304888235845856,
   "tuned_test": {
-    "accuracy": 0.8837209302325582,
-    "precision": 0.7857142857142857,
-    "recall": 0.8461538461538461,
-    "f1": 0.8148148148148148,
-    "roc_auc": 0.9410256410256411,
-    "pr_auc": 0.8746183026309244
+    "accuracy": 0.7672292545710268,
+    "precision": 0.799554565701559,
+    "recall": 0.8262370540851554,
+    "f1": 0.8126768534238823,
+    "roc_auc": 0.8441589655337454,
+    "pr_auc": 0.8931210605660985
   },
   "test_confusion": [
     [
-      28,
-      2
+      371,
+      182
     ],
     [
-      4,
-      9
+      143,
+      726
     ]
   ]
 }

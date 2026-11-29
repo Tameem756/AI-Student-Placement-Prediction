@@ -14,7 +14,7 @@ def cors(response):
 @app.get('/health')
 def health(): return jsonify(status='ok',model=meta['model'])
 @app.get('/schema')
-def schema(): return jsonify({k:meta[k] for k in ['model','features','numeric','categories','test_metrics','sample']})
+def schema(): return jsonify({k:meta[k] for k in ['model','features','numeric','categories','test_metrics','sample','limits','records','raw_records','sklearn_version']})
 @app.post('/predict')
 def predict():
     data=request.get_json(silent=True)
@@ -26,9 +26,10 @@ def predict():
             try:
                 if isinstance(v,bool): raise ValueError()
                 v=float(v)
-                if not math.isfinite(v) or not 0<=v<=100: raise ValueError()
-            except (TypeError,ValueError): return jsonify(error=f'{k} must be a number from 0 to 100'),400
-        elif v not in meta['categories'][k]: return jsonify(error=f'Invalid or missing {k}'),400
+                lo,hi,step=meta['limits'][k]
+                if not math.isfinite(v) or not lo<=v<=hi or (step==1 and not v.is_integer()): raise ValueError()
+            except (TypeError,ValueError): return jsonify(error=f'{k} must be within {meta["limits"][k][0]}–{meta["limits"][k][1]} and use the required step'),400
+        elif not isinstance(v,str) or v not in meta['categories'][k]: return jsonify(error=f'Invalid or missing {k}'),400
         row[k]=v
     X=pd.DataFrame([row],columns=meta['features']); pred=int(model.predict(X)[0]); risk=float(model.predict_proba(X)[0,1])
     return jsonify(prediction='Not Placed' if pred else 'Placed',placement_probability=1-risk,risk_probability=risk,model=meta['model'])
