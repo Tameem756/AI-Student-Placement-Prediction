@@ -1,38 +1,169 @@
-# PlacePredict.ai — degree-level placement prediction
 
-CSE305 CA4 educational prototype. Eight inputs: CGPA, internships, projects, workshops/certifications, aptitude, soft skills, extracurricular activities and placement training. SSC/HSC marks are excluded. Dataset: https://huggingface.co/datasets/Krooz/Campus_Recruitment_CSV — source institution and real-world provenance unverified.
+# PlacePredict.ai
+## Student Placement and Package Prediction System
 
-## Results
-10,000 supplied records; 8,714 after conservative reduced-profile filtering (6,157 train / 1,135 validation / 1,422 test). Gradient Boosting selected by validation F1 (0.8419); held-out accuracy 77.14%, F1 81.71%, ROC-AUC 0.8422. Positive class: NotPlaced. Both derived features retained. The pipeline accepts eight raw fields.
+An end-to-end supervised machine learning application
+that combines classification and regression to assess
+student placement readiness and estimate placement packages.
 
-## Install and run (Windows PowerShell)
-Open the `PlacePredict` folder itself in VS Code. Create a Python 3.12 or 3.13 virtual environment, activate, and install pinned dependencies:
+## Machine Learning Algorithms
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -c "import sklearn; print(sklearn.__version__)"
-```
+### Classification
+- Logistic Regression
+- Decision Tree
+- K-Nearest Neighbours
+- Support Vector Machine
+- Random Forest
+- AdaBoost
+- Gradient Boosting
+- Soft Voting Classifier
 
-Expected version: 1.8.0. Select this environment as notebook kernel if running the notebook; do not re-export with a different sklearn version. Notebook has all 33 sections and was executed; model already included. Running all is optional. Stop any old local servers first.
+### Regression
+- Linear Regression
+- Random Forest Regressor
+- Gradient Boosting Regressor
 
-```powershell
-python backend/app.py
-```
+## Final Model Performance
 
-In another terminal from PlacePredict:
+### Classification - Gradient Boosting
 
-```powershell
-cd frontend
-npm install
-npm run dev
-```
+| Metric | Result |
+|---|---|
+| Accuracy | 77.14% |
+| Precision | 79.96% |
+| Recall | 83.54% |
+| F1 Score | 81.71% |
+| ROC-AUC | 0.8422 |
 
-Open http://localhost:5173. Vite proxies local API requests. Test `/health`, `/schema` and form predictions. Run `python backend/test_api.py` from root after installing dependencies. The model reload was verified; browser/API runtime was not available in the artifact-build environment.
+### Regression - Linear Regression
 
-## Deployment
-Copy this folder's contents over your existing PlacePredict repo (preserve `.git`, do not copy node_modules or environments). Old MBA notebook/data can be archived outside repo; never run old notebook against the new artifact. Replace old report. Commit and push both backend and frontend changes together. Render backend root empty, build `pip install -r backend/requirements.txt`, start `gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120`, health check `/health`. Python 3.12.12 as before. Keep scikit-learn 1.8.0. Frontend Static Site root `frontend`, build `npm install && npm run build`, publish `dist`, VITE_API_URL `https://placepredict-api.onrender.com` (no trailing slash). Redeploy both, then test live predictions. These changes have not been pushed or deployed.
+| Metric | Result |
+|---|---|
+| MAE | 0.2315 |
+| MSE | 0.0842 |
+| RMSE | 0.2901 |
+| R2 Score | 0.7731 |
 
-## API
-GET /health, GET /schema, POST /predict (JSON object matching schema). Missing/invalid inputs return 400. Predictions return placement and risk probabilities, not calibrated real-world likelihoods. No accounts or database. No hiring decisions. Dataset source is unverified; profile filtering changes evaluation population; external validation needed.
+## Machine Learning Workflow
+
+- Data collection and understanding
+- Data cleaning and exploratory data analysis
+- Baseline models
+- Feature engineering and selection
+- Data preprocessing
+- Model training and evaluation
+- Five-fold cross-validation
+- Hyperparameter tuning using GridSearchCV
+- Ensemble learning
+- Model explainability
+- Confusion matrices and ROC curves
+- Regression residual analysis
+- Final model selection
+- Joblib model persistence
+
+## Technology Stack
+
+- Python
+- Pandas and NumPy
+- Scikit-learn 1.8.0
+- Matplotlib
+- Jupyter Notebook
+- Joblib
+- Flask
+- React and Vite
+- GitHub
+- Render
+
+## Project Structure
+
+PlacePredict/
+- dataset/
+- notebooks/final_ml_project.ipynb
+- models/model_pipeline.joblib
+- models/regression_pipeline.joblib
+- models/metadata.json
+- models/regression_metadata.json
+- backend/app.py
+- backend/test_api.py
+- frontend/
+- results/
+- docs/
+
+## Dataset Sources
+
+Classification:
+https://huggingface.co/datasets/Krooz/Campus_Recruitment_CSV
+
+Original records: 10,000
+Usable records after cleaning: 8,714
+
+Regression:
+https://github.com/campusx-official/100-days-of-machine-learning
+
+Records: 200
+Input: CGPA
+Target: Placement package
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /health | Backend health check |
+| GET | /schema | Classification model information |
+| GET | /regression-schema | Regression model information |
+| POST | /predict | Placement classification |
+| POST | /predict-salary | Package regression |
+
+## Run Locally
+
+Install backend dependencies:
+
+    pip install -r backend/requirements.txt
+
+Start backend:
+
+    python backend/app.py
+
+Start frontend in a separate PowerShell terminal:
+
+    cd frontend
+    npm install
+    $env:VITE_API_URL="http://127.0.0.1:5000"
+    npm run dev
+
+## Notebook Execution
+
+    python -m ipykernel install --user --name placepredict
+    python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=placepredict --ExecutePreprocessor.timeout=1800 notebooks/final_ml_project.ipynb
+
+The notebook generates both trained Joblib pipelines.
+
+## Automated Testing
+
+    pip install pytest
+    python -m pytest backend -v
+
+Verified result: 12 tests passed.
+
+## Live Application
+
+https://ai-student-placement-prediction-hvk8.onrender.com
+
+Backend:
+https://placepredict-api.onrender.com/health
+
+## Limitations
+
+- Dataset institutional provenance is unverified.
+- Regression uses only CGPA as an input feature.
+- Package units have not been independently verified.
+- Predictions are educational estimates, not guaranteed
+  placement outcomes or salary forecasts.
+- External validation is required before real-world use.
+
+## Conclusion
+
+PlacePredict.ai demonstrates a complete supervised machine
+learning workflow integrating classification and regression,
+model evaluation, hyperparameter tuning, model persistence,
+backend APIs and an interactive frontend.

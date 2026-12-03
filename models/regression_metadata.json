@@ -1,0 +1,17 @@
+{
+  "model": "Linear Regression",
+  "test_metrics": {
+    "MAE": 0.23150985393278373,
+    "MSE": 0.08417638361329657,
+    "RMSE": 0.2901316659954521,
+    "R2": 0.7730984312051673
+  },
+  "feature": "cgpa",
+  "target": "package",
+  "units": "dataset units (unverified)",
+  "training_cgpa_range": [
+    4.57,
+    9.58
+  ],
+  "sklearn_version": "1.8.0"
+}
